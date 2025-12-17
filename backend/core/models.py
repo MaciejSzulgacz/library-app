@@ -23,6 +23,7 @@ class UserBook(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='user_books')
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name='user_interactions')
     is_liked = models.BooleanField(default=False)
+    comment = models.TextField(blank=True, null=True)
     added_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

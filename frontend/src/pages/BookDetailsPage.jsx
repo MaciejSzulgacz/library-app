@@ -10,6 +10,9 @@ const BookDetailsPage = () => {
     const [userBook, setUserBook] = useState(null);
     const [loading, setLoading] = useState(true);
 
+    const [commentText, setCommentText] = useState('');
+    const [savingComment, setSavingComment] = useState(false);
+
     const handleToggleLike = async () => {
         try {
             const newStatus = !userBook.is_liked;
@@ -32,11 +35,29 @@ const BookDetailsPage = () => {
         }
     };
 
+    const handleSaveComment = async () => {
+        setSavingComment(true);
+        try {
+            const response = await api.patch(`books/${id}/`, {
+                comment: commentText
+            });
+
+            setUserBook(response.data);
+            toast.success("Komentarz został zapisany! 📝");
+        } catch (error) {
+            console.error("Błąd zapisu:", error);
+            toast.error("Nie udało się zapisać komentarza.");
+        } finally {
+            setSavingComment(false);
+        }
+    };
+
     useEffect(() => {
         const fetchBookDetails = async () => {
             try {
                 const response = await api.get(`books/${id}/`);
                 setUserBook(response.data);
+                setCommentText(response.data.comment || '');
             } catch (error) {
                 console.error("Błąd pobierania szczegółów:", error);
                 toast.error("Nie udało się pobrać szczegółów książki.");
@@ -152,8 +173,57 @@ const BookDetailsPage = () => {
                                         ) : "Brak ISBN"}
                                     </dd>
                                 </div>
-
                             </dl>
+                        </div>
+                        <div className="mt-8 border-t border-gray-200 pt-6">
+                            <h3 className="text-lg font-medium text-gray-900 mb-3">
+                                {userBook.comment ? "Edytuj swoją opinię" : "Dodaj opinię"}
+                            </h3>
+                            <div className="relative">
+                                <textarea
+                                    rows={3}
+                                    className="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 border"
+                                    placeholder="Napisz, co myślisz o tej książce..."
+                                    value={commentText}
+                                    onChange={(e) => setCommentText(e.target.value)}
+                                />
+                                <div className="mt-3 flex justify-end">
+                                    <button
+                                        onClick={handleSaveComment}
+                                        disabled={savingComment}
+                                        className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-gray-400 transition-colors"
+                                    >
+                                        {savingComment ? 'Zapisywanie...' : 'Zapisz komentarz'}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mt-10">
+                            <h3 className="text-lg font-bold text-gray-900 mb-4">Opinie społeczności ({book.community_comments ? book.community_comments.length : 0})</h3>
+
+                            <div className="space-y-4">
+                                {book.community_comments && book.community_comments.length > 0 ? (
+                                    book.community_comments.map((comm, index) => (
+                                        <div key={index} className="bg-gray-50 rounded-lg p-4 border border-gray-100">
+                                            <div className="flex items-center justify-between mb-2">
+                                                <span className="font-semibold text-indigo-600 text-sm">
+                                                    @{comm.username}
+                                                </span>
+                                                <span className="text-xs text-gray-400">
+                                                    {new Date(comm.added_at).toLocaleDateString()}
+                                                </span>
+                                            </div>
+                                            <p className="text-gray-700 text-sm italic">
+                                                "{comm.comment}"
+                                            </p>
+                                        </div>
+                                    ))
+                                ) : (
+                                    <p className="text-gray-500 text-sm italic">
+                                        Nikt jeszcze nie skomentował tej książki. Bądź pierwszy!
+                                    </p>
+                                )}
+                            </div>
                         </div>
                     </div>
                 </div>
