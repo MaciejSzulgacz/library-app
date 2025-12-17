@@ -6,6 +6,7 @@ import { useContext } from 'react';
 import AuthContext from './context/AuthContext';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import BookDetailsPage from './pages/BookDetailsPage';
 
 const PrivateRoute = ({ children }) => {
     let { user } = useContext(AuthContext);
@@ -25,6 +26,14 @@ function App() {
                     element={
                         <PrivateRoute>
                             <DashboardPage />
+                        </PrivateRoute>
+                    }
+                />
+                <Route
+                    path="/book/:id"
+                    element={
+                        <PrivateRoute>
+                            <BookDetailsPage />
                         </PrivateRoute>
                     }
                 />

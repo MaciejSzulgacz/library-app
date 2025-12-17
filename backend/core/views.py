@@ -31,13 +31,9 @@ class UserLibraryView(generics.ListAPIView):
         return UserBook.objects.filter(user=self.request.user)
 
 
-class BookDetailView(APIView):
+class BookDetailView(generics.RetrieveDestroyAPIView):
+    serializer_class = UserBookSerializer
     permission_classes = [IsAuthenticated]
 
-    def delete(self, request, pk):
-        try:
-            user_book = UserBook.objects.get(pk=pk, user=request.user)
-            user_book.delete()
-            return Response(status=status.HTTP_204_NO_CONTENT)
-        except UserBook.DoesNotExist:
-            return Response({"error": "Book not found in your library"}, status=status.HTTP_404_NOT_FOUND)
+    def get_queryset(self):
+        return UserBook.objects.filter(user=self.request.user)
