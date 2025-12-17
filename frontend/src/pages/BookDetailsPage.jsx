@@ -10,6 +10,28 @@ const BookDetailsPage = () => {
     const [userBook, setUserBook] = useState(null);
     const [loading, setLoading] = useState(true);
 
+    const handleToggleLike = async () => {
+        try {
+            const newStatus = !userBook.is_liked;
+
+            const response = await api.patch(`books/${id}/`, {
+                is_liked: newStatus
+            });
+
+            setUserBook(response.data);
+
+            if (newStatus) {
+                toast.success("Dodano do ulubionych! ❤️");
+            } else {
+                toast.info("Usunięto z ulubionych.");
+            }
+
+        } catch (error) {
+            console.error("Błąd lajkowania:", error);
+            toast.error("Nie udało się zaktualizować statusu.");
+        }
+    };
+
     useEffect(() => {
         const fetchBookDetails = async () => {
             try {
@@ -64,13 +86,39 @@ const BookDetailsPage = () => {
                     </div>
 
                     <div className="p-8 md:w-2/3">
-                        <div className="uppercase tracking-wide text-sm text-indigo-500 font-semibold">
-                            {book.authors || "Autor nieznany"}
-                        </div>
+                        <div className="flex justify-between items-start">
+                            <div className="pr-4">
+                                <div className="uppercase tracking-wide text-sm text-indigo-500 font-semibold">
+                                    {book.authors || "Autor nieznany"}
+                                </div>
+                                <h1 className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                                    {book.title}
+                                </h1>
+                            </div>
 
-                        <h1 className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-                            {book.title}
-                        </h1>
+                            <div className="flex flex-col items-center min-w-[80px]">
+                                <button
+                                    onClick={handleToggleLike}
+                                    className="p-2 rounded-full hover:bg-gray-100 transition-colors focus:outline-none"
+                                    title={userBook.is_liked ? "Usuń z ulubionych" : "Dodaj do ulubionych"}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        className={`h-10 w-10 transition-colors duration-300 ${userBook.is_liked ? "text-red-500 fill-current" : "text-gray-300 fill-none"}`}
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                    >
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                    </svg>
+                                </button>
+
+                                <span className="text-xs font-semibold text-gray-500 mt-1 whitespace-nowrap">
+                                    {book.total_likes} {book.total_likes === 1 ? 'polubienie' : 'polubień'}
+                                </span>
+                            </div>
+
+                        </div>
 
                         <div className="mt-6 border-t border-gray-200 pt-6">
                             <dl className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">

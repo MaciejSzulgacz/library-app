@@ -31,7 +31,7 @@ class UserLibraryView(generics.ListAPIView):
         return UserBook.objects.filter(user=self.request.user)
 
 
-class BookDetailView(generics.RetrieveDestroyAPIView):
+class BookDetailView(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = UserBookSerializer
     permission_classes = [IsAuthenticated]
 
