@@ -2,6 +2,7 @@ import { createContext, useState, useEffect } from 'react';
 import { jwtDecode } from 'jwt-decode';
 import api from '../api/axios';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 const AuthContext = createContext();
 
@@ -28,12 +29,17 @@ export const AuthProvider = ({ children }) => {
                 localStorage.setItem('tokens', JSON.stringify(response.data));
                 localStorage.setItem('access', response.data.access);
                 localStorage.setItem('refresh', response.data.refresh);
+                toast.success("Zalogowano pomyślnie!");
                 navigate('/');
             } else {
-                alert('Something went wrong');
+                toast.error("Coś poszło nie tak!");
             }
         } catch (error) {
-            alert('Incorrect login or password');
+            if (error.response && error.response.status === 401) {
+                toast.error("Błędny login lub hasło!");
+            } else {
+                toast.error("Błąd połączenia z serwerem.");
+            }
         }
     }
 
