@@ -1,0 +1,81 @@
+{
+  "translation": {
+    "auth": {
+      "login_success": "Logged in successfully!",
+      "generic_error": "Something went wrong!",
+      "invalid_credentials": "Invalid username or password!",
+      "server_error": "Server connection error."
+    },
+    "login": {
+      "title": "Sign in to Bookshelf",
+      "label_username": "Username",
+      "placeholder_username": "Enter username (e.g. admin)",
+      "label_password": "Password",
+      "placeholder_password": "Enter password",
+      "button": "Sign in"
+    },
+    "dashboard": {
+      "title": "My Bookshelf",
+      "subtitle": "Manage your book collection.",
+      "logout": "Logout",
+      "add_section_title": "Add new books",
+      "search_placeholder": "Enter author name (e.g. J.K. Rowling)...",
+      "import_button": "Import",
+      "importing_button": "Downloading...",
+      "import_helper": "The app will download up to 10 most popular books by this author from Google Books API.",
+      "loading": "Loading your collection...",
+      "empty_title": "Your library is empty",
+      "empty_text": "Use the search bar above to import books by your favorite authors."
+    },
+    "card": {
+      "no_cover": "No cover",
+      "unknown_author": "Unknown author",
+      "details": "Details",
+      "delete": "Delete"
+    },
+    "details": {
+      "loading": "Loading details...",
+      "back_to_list": "Back to list",
+      "no_cover": "No cover",
+      "unknown_author": "Unknown author",
+      "published_date": "Published date",
+      "no_data": "No data",
+      "page_count": "Page count",
+      "unknown_pages": "Unknown",
+      "language": "Language",
+      "identifiers": "Identifiers (ISBN)",
+      "no_isbn": "No ISBN",
+      "like_tooltip_add": "Add to favorites",
+      "like_tooltip_remove": "Remove from favorites",
+      "likes_singular": "like",
+      "likes_plural": "likes",
+      "reviews": {
+        "header_edit": "Edit your review",
+        "header_add": "Add review",
+        "placeholder": "Write what you think about this book...",
+        "save_button": "Save comment",
+        "saving_button": "Saving...",
+        "community_header": "Community reviews",
+        "no_comments": "No one has commented on this book yet. Be the first!"
+      }
+    },
+    "swal": {
+      "delete_title": "Are you sure?",
+      "delete_text": "This operation cannot be undone.",
+      "confirm_button": "Yes, delete it!",
+      "cancel_button": "Cancel"
+    },
+    "toasts": {
+      "fetch_error": "Your library could not be downloaded.",
+      "import_error": "An error occurred while importing books.",
+      "delete_success": "Book has been deleted.",
+      "delete_error": "Failed to delete the book.",
+      "liked_success": "Added to favorites! ❤️",
+      "unliked_info": "Removed from favorites.",
+      "like_error": "Failed to update status.",
+      "comment_saved": "Comment saved! 📝",
+      "comment_error": "Failed to save comment.",
+      "details_fetch_error": "Failed to download book details."
+    }
+  }
+}

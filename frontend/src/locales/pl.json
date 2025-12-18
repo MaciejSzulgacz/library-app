@@ -1,0 +1,81 @@
+{
+  "translation": {
+    "auth": {
+      "login_success": "Zalogowano pomyślnie!",
+      "generic_error": "Coś poszło nie tak!",
+      "invalid_credentials": "Błędny login lub hasło!",
+      "server_error": "Błąd połączenia z serwerem."
+    },
+    "login": {
+      "title": "Zaloguj się do Biblioteki",
+      "label_username": "Login",
+      "placeholder_username": "Wpisz login",
+      "label_password": "Hasło",
+      "placeholder_password": "Wpisz hasło",
+      "button": "Zaloguj się"
+    },
+    "dashboard": {
+      "title": "Moja Biblioteka",
+      "subtitle": "Zarządzaj swoją kolekcją książek.",
+      "logout": "Wyloguj się",
+      "add_section_title": "Dodaj nowe książki",
+      "search_placeholder": "Wpisz nazwisko autora (np. Stanisław Lem)...",
+      "import_button": "Importuj",
+      "importing_button": "Pobieranie...",
+      "import_helper": "Aplikacja pobierze do 10 najpopularniejszych książek danego autora z Google Books API.",
+      "loading": "Ładowanie Twojej kolekcji...",
+      "empty_title": "Twoja biblioteka jest pusta",
+      "empty_text": "Skorzystaj z wyszukiwarki powyżej, aby zaimportować książki swoich ulubionych autorów."
+    },
+    "card": {
+      "no_cover": "Brak okładki",
+      "unknown_author": "Autor nieznany",
+      "details": "Szczegóły",
+      "delete": "Usuń"
+    },
+    "details": {
+      "loading": "Ładowanie szczegółów...",
+      "back_to_list": "Wróć do listy",
+      "no_cover": "Brak okładki",
+      "unknown_author": "Autor nieznany",
+      "published_date": "Data publikacji",
+      "no_data": "Brak danych",
+      "page_count": "Liczba stron",
+      "unknown_pages": "Nieznana",
+      "language": "Język",
+      "identifiers": "Identyfikatory (ISBN)",
+      "no_isbn": "Brak ISBN",
+      "like_tooltip_add": "Dodaj do ulubionych",
+      "like_tooltip_remove": "Usuń z ulubionych",
+      "likes_singular": "polubienie",
+      "likes_plural": "polubień",
+      "reviews": {
+        "header_edit": "Edytuj swoją opinię",
+        "header_add": "Dodaj opinię",
+        "placeholder": "Napisz, co myślisz o tej książce...",
+        "save_button": "Zapisz komentarz",
+        "saving_button": "Zapisywanie...",
+        "community_header": "Opinie społeczności",
+        "no_comments": "Nikt jeszcze nie skomentował tej książki. Bądź pierwszy!"
+      }
+    },
+    "swal": {
+      "delete_title": "Czy na pewno?",
+      "delete_text": "Tej operacji nie można cofnąć.",
+      "confirm_button": "Tak, usuń!",
+      "cancel_button": "Anuluj"
+    },
+    "toasts": {
+      "fetch_error": "Nie udało się pobrać Twojej biblioteki.",
+      "import_error": "Wystąpił błąd podczas importu książek.",
+      "delete_success": "Książka została usunięta.",
+      "delete_error": "Nie udało się usunąć książki.",
+      "liked_success": "Dodano do ulubionych! ❤️",
+      "unliked_info": "Usunięto z ulubionych.",
+      "like_error": "Nie udało się zaktualizować statusu.",
+      "comment_saved": "Komentarz został zapisany! 📝",
+      "comment_error": "Nie udało się zapisać komentarza.",
+      "details_fetch_error": "Nie udało się pobrać szczegółów książki."
+    }
+  }
+}

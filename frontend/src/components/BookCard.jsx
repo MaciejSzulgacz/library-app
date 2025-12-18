@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const BookCard = ({ userBook, onDelete }) => {
+    const { t } = useTranslation();
     const { book } = userBook;
 
     return (
@@ -16,7 +18,7 @@ const BookCard = ({ userBook, onDelete }) => {
                 ) : (
                     <div className="text-gray-400 flex flex-col items-center">
                         <span className="text-4xl mb-2">📚</span>
-                        <span className="text-xs">Brak okładki</span>
+                        <span className="text-xs">{t('card.no_cover')}</span>
                     </div>
                 )}
             </div>
@@ -26,7 +28,7 @@ const BookCard = ({ userBook, onDelete }) => {
                     {book.title}
                 </h3>
                 <p className="text-sm text-gray-500 mb-4 font-medium">
-                    {book.authors || "Autor nieznany"}
+                    {book.authors || t('card.unknown_author')}
                 </p>
 
                 <div className="mt-auto pt-3 border-t border-gray-100 flex justify-between items-center">
@@ -34,14 +36,14 @@ const BookCard = ({ userBook, onDelete }) => {
                         to={`/book/${userBook.id}`}
                         className="text-indigo-600 hover:text-indigo-800 text-sm font-semibold transition-colors"
                     >
-                        Szczegóły
+                        {t('card.details')}
                     </Link>
 
                     <button
                         onClick={() => onDelete(userBook.id)}
                         className="text-red-500 hover:text-red-700 text-sm font-medium transition-colors focus:outline-none"
                     >
-                        Usuń
+                        {t('card.delete')}
                     </button>
                 </div>
             </div>

@@ -3,12 +3,14 @@ import { jwtDecode } from 'jwt-decode';
 import api from '../api/axios';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 const AuthContext = createContext();
 
 export default AuthContext;
 
 export const AuthProvider = ({ children }) => {
+    const { t } = useTranslation();
     let [user, setUser] = useState(() => localStorage.getItem('access') ? jwtDecode(localStorage.getItem('access')) : null);
     let [authTokens, setAuthTokens] = useState(() => localStorage.getItem('access') ? JSON.parse(localStorage.getItem('tokens')) : null);
     let [loading, setLoading] = useState(true);
@@ -29,16 +31,16 @@ export const AuthProvider = ({ children }) => {
                 localStorage.setItem('tokens', JSON.stringify(response.data));
                 localStorage.setItem('access', response.data.access);
                 localStorage.setItem('refresh', response.data.refresh);
-                toast.success("Zalogowano pomyślnie!");
+                toast.success(t('auth.login_success'));
                 navigate('/');
             } else {
-                toast.error("Coś poszło nie tak!");
+                toast.error(t('auth.generic_error'));
             }
         } catch (error) {
             if (error.response && error.response.status === 401) {
-                toast.error("Błędny login lub hasło!");
+                toast.error(t('auth.invalid_credentials'));
             } else {
-                toast.error("Błąd połączenia z serwerem.");
+                toast.error(t('auth.server_error'));
             }
         }
     }

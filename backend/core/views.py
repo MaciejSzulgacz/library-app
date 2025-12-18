@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy as _
 from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -13,12 +14,12 @@ class ImportBooksView(APIView):
 
     def post(self, request):
         if not (author := request.data.get('author')):
-            return Response({"error": "No author name"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"error": _("No author name")}, status=status.HTTP_400_BAD_REQUEST)
 
         count = import_books_for_user(request.user, author)
 
         return Response(
-            {"message": f"{count} books imported to your library."},
+            {"message": _("{count} books imported to your library.").format(count=count)},
             status=status.HTTP_201_CREATED
         )
 

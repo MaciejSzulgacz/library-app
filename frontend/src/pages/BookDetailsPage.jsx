@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 const BookDetailsPage = () => {
+    const { t } = useTranslation();
     const { id } = useParams();
     const navigate = useNavigate();
 
@@ -68,10 +70,10 @@ const BookDetailsPage = () => {
         };
 
         fetchBookDetails();
-    }, [id, navigate]);
+    }, [id, navigate, t]);
 
     if (loading) {
-        return <div className="text-center py-20 text-indigo-600">Ładowanie szczegółów...</div>;
+        return <div className="text-center py-20 text-indigo-600">{t('details.loading')}</div>;
     }
 
     if (!userBook) return null;
@@ -87,7 +89,7 @@ const BookDetailsPage = () => {
                         onClick={() => navigate('/')}
                         className="text-indigo-600 hover:text-indigo-800 font-medium flex items-center gap-2"
                     >
-                        &larr; Wróć do listy
+                        &larr; {t('details.back_to_list')}
                     </button>
                 </div>
 
@@ -101,7 +103,7 @@ const BookDetailsPage = () => {
                             />
                         ) : (
                             <div className="w-48 h-64 bg-gray-300 rounded-md flex items-center justify-center text-gray-500">
-                                Brak okładki
+                                {t('details.no_cover')}
                             </div>
                         )}
                     </div>
@@ -110,7 +112,7 @@ const BookDetailsPage = () => {
                         <div className="flex justify-between items-start">
                             <div className="pr-4">
                                 <div className="uppercase tracking-wide text-sm text-indigo-500 font-semibold">
-                                    {book.authors || "Autor nieznany"}
+                                    {book.authors || t('details.unknown_author')}
                                 </div>
                                 <h1 className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
                                     {book.title}
@@ -121,7 +123,7 @@ const BookDetailsPage = () => {
                                 <button
                                     onClick={handleToggleLike}
                                     className="p-2 rounded-full hover:bg-gray-100 transition-colors focus:outline-none"
-                                    title={userBook.is_liked ? "Usuń z ulubionych" : "Dodaj do ulubionych"}
+                                    title={userBook.is_liked ? t('details.like_tooltip_remove') : t('details.like_tooltip_add')}
                                 >
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -135,7 +137,7 @@ const BookDetailsPage = () => {
                                 </button>
 
                                 <span className="text-xs font-semibold text-gray-500 mt-1 whitespace-nowrap">
-                                    {book.total_likes} {book.total_likes === 1 ? 'polubienie' : 'polubień'}
+                                    {book.total_likes} {book.total_likes === 1 ? t('details.likes_singular') : t('details.likes_plural')}
                                 </span>
                             </div>
 
@@ -145,22 +147,22 @@ const BookDetailsPage = () => {
                             <dl className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
 
                                 <div>
-                                    <dt className="text-sm font-medium text-gray-500">Data publikacji</dt>
-                                    <dd className="mt-1 text-sm text-gray-900">{book.published_date || "Brak danych"}</dd>
+                                    <dt className="text-sm font-medium text-gray-500">{t('details.page_count')}</dt>
+                                    <dd className="mt-1 text-sm text-gray-900">{book.published_date || t('details.no_data')}</dd>
                                 </div>
 
                                 <div>
-                                    <dt className="text-sm font-medium text-gray-500">Liczba stron</dt>
-                                    <dd className="mt-1 text-sm text-gray-900">{book.page_count || "Nieznana"}</dd>
+                                    <dt className="text-sm font-medium text-gray-500">{t('details.page_count')}</dt>
+                                    <dd className="mt-1 text-sm text-gray-900">{book.page_count || t('details.unknown_pages')}</dd>
                                 </div>
 
                                 <div>
-                                    <dt className="text-sm font-medium text-gray-500">Język</dt>
+                                    <dt className="text-sm font-medium text-gray-500">{t('details.language')}</dt>
                                     <dd className="mt-1 text-sm text-gray-900 uppercase">{book.language || "-"}</dd>
                                 </div>
 
                                 <div className="sm:col-span-2">
-                                    <dt className="text-sm font-medium text-gray-500">Identyfikatory (ISBN)</dt>
+                                    <dt className="text-sm font-medium text-gray-500">{t('details.identifiers')}</dt>
                                     <dd className="mt-1 text-sm text-gray-900">
                                         {book.identifiers && Array.isArray(book.identifiers) ? (
                                             <ul className="list-disc pl-5">
@@ -177,13 +179,13 @@ const BookDetailsPage = () => {
                         </div>
                         <div className="mt-8 border-t border-gray-200 pt-6">
                             <h3 className="text-lg font-medium text-gray-900 mb-3">
-                                {userBook.comment ? "Edytuj swoją opinię" : "Dodaj opinię"}
+                                {userBook.comment ? t('details.reviews.header_edit') : t('details.reviews.header_add')}
                             </h3>
                             <div className="relative">
                                 <textarea
                                     rows={3}
                                     className="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 border"
-                                    placeholder="Napisz, co myślisz o tej książce..."
+                                    placeholder={t('details.reviews.placeholder')}
                                     value={commentText}
                                     onChange={(e) => setCommentText(e.target.value)}
                                 />
@@ -193,13 +195,13 @@ const BookDetailsPage = () => {
                                         disabled={savingComment}
                                         className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-gray-400 transition-colors"
                                     >
-                                        {savingComment ? 'Zapisywanie...' : 'Zapisz komentarz'}
+                                        {savingComment ? t('details.reviews.saving_button') : t('details.reviews.save_button')}
                                     </button>
                                 </div>
                             </div>
                         </div>
                         <div className="mt-10">
-                            <h3 className="text-lg font-bold text-gray-900 mb-4">Opinie społeczności ({book.community_comments ? book.community_comments.length : 0})</h3>
+                            <h3 className="text-lg font-bold text-gray-900 mb-4">{t('details.reviews.community_header')} ({book.community_comments ? book.community_comments.length : 0})</h3>
 
                             <div className="space-y-4">
                                 {book.community_comments && book.community_comments.length > 0 ? (
@@ -220,7 +222,7 @@ const BookDetailsPage = () => {
                                     ))
                                 ) : (
                                     <p className="text-gray-500 text-sm italic">
-                                        Nikt jeszcze nie skomentował tej książki. Bądź pierwszy!
+                                        {t('details.reviews.no_comments')}
                                     </p>
                                 )}
                             </div>

@@ -1,4 +1,5 @@
 import axios from 'axios';
+import i18n from '../i18n';
 
 const api = axios.create({
     baseURL: import.meta.env.VITE_API_URL,
@@ -9,6 +10,7 @@ const api = axios.create({
 
 api.interceptors.request.use(
     (config) => {
+        config.headers['Accept-Language'] = i18n.language;
         const token = localStorage.getItem('access');
         if (token) {
             config.headers['Authorization'] = `Bearer ${token}`;
