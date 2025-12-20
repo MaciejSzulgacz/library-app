@@ -7,7 +7,7 @@ from .models import Book, UserBook
 def fetch_books_by_author(author_name):
     params = {
         'q': f'inauthor:{author_name}',
-        'maxResults': 10,
+        'maxResults': 40,
         'langRestrict': 'pl',
         'printType': 'books'
     }

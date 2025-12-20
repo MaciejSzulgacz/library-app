@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-18 19:23+0000\n"
+"POT-Creation-Date: 2025-12-20 19:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -28,47 +28,51 @@ msgstr "Identyfikator Google"
 msgid "Title"
 msgstr "Tytuł"
 
-#: core/models.py:13
+#: core/models.py:9
 msgid "Authors"
 msgstr "Autorzy"
 
-#: core/models.py:15
+#: core/models.py:10
 msgid "Published date"
 msgstr "Data publikacji"
 
-#: core/models.py:16
+#: core/models.py:11
 msgid "Description"
 msgstr "Opis"
 
-#: core/models.py:17
+#: core/models.py:12
 msgid "Thumbnail url"
 msgstr "Adres URL miniaturki"
 
-#: core/models.py:24
+#: core/models.py:15
+msgid "Book"
+msgstr "Książka"
+
+#: core/models.py:16
+msgid "Books"
+msgstr "Książka"
+
+#: core/models.py:23
 msgid "User"
 msgstr "Użytkownik"
 
 #: core/models.py:25
-msgid "Book"
-msgstr "Książka"
-
-#: core/models.py:26
 msgid "Is liked"
 msgstr "Polubiona"
 
-#: core/models.py:27
+#: core/models.py:26
 msgid "Comment"
 msgstr "Komentarz"
 
-#: core/models.py:28
+#: core/models.py:27
 msgid "Added at"
 msgstr "Data dodania"
 
-#: core/models.py:33
+#: core/models.py:32
 msgid "User book"
 msgstr "Zapisana książka"
 
-#: core/models.py:34
+#: core/models.py:33
 msgid "User books"
 msgstr "Zapisane książki"
 

@@ -1,10 +1,10 @@
-import Swal from 'sweetalert2';
-import { toast } from 'react-toastify';
 import React, { useState, useEffect, useContext } from 'react';
-import api from '../api/axios';
-import BookCard from '../components/BookCard';
-import AuthContext from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'react-toastify';
+import Swal from 'sweetalert2';
+import api from '../api/axios';
+import AuthContext from '../context/AuthContext';
+import BookCard from '../components/BookCard';
 
 const DashboardPage = () => {
     const { t } = useTranslation();
@@ -43,7 +43,7 @@ const DashboardPage = () => {
             setAuthorQuery('');
             fetchBooks();
         } catch (error) {
-            console.error("Błąd importu:", error);
+            console.error("Import error:", error);
             toast.error(t('toasts.import_error'));
         } finally {
             setImporting(false);
@@ -68,7 +68,7 @@ const DashboardPage = () => {
                 setBooks((prevBooks) => prevBooks.filter((item) => item.id !== id));
                 toast.info(t('toasts.delete_success'));
             } catch (error) {
-                console.error("Błąd usuwania:", error);
+                console.error("Deletion error:", error);
                 toast.error(t('toasts.delete_error'));
             }
         }

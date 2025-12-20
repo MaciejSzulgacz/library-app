@@ -128,6 +128,10 @@ During the development process, several architectural and technical decisions we
 * **Reasoning:** Fetching a prolific author's entire bibliography (e.g., 200+ books) would require loop-based pagination. Doing this synchronously would lead to long loading times and potential HTTP 504 (Gateway Timeout) errors.
 * **Scalability Note:** In a production-grade application, this would be refactored into an asynchronous background task (using **Celery & Redis**) to handle pagination and rate limiting without blocking the user interface.
 
+### 4. Axios Interceptors & Auth Flow
+* **Decision:** Axios interceptors manage global headers (JWT, Language) and enforce an "Auto-Logout" policy on 401 errors.
+* **Reasoning:** Centralizing headers guarantees that backend validation messages always match the frontend language. For authentication, immediately redirecting to login upon token expiration is a secure and robust solution for the MVP, avoiding the complexity of silent token rotation.
+
 ## 🔮 Roadmap & Future Improvements
 
 * **Public Registration:** Create a Sign-Up page so users can register without CLI access.

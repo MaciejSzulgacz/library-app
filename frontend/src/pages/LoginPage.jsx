@@ -1,10 +1,10 @@
 import React, { useContext } from 'react';
-import AuthContext from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
+import AuthContext from '../context/AuthContext';
 
 const LoginPage = () => {
     const { t } = useTranslation();
-    let { loginUser } = useContext(AuthContext);
+    const { loginUser } = useContext(AuthContext);
 
     return (
         <div className="flex items-center justify-center min-h-screen bg-gray-100">
@@ -19,6 +19,7 @@ const LoginPage = () => {
                             name="username"
                             placeholder={t('login.placeholder_username')}
                             className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            required
                         />
                     </div>
                     <div>
@@ -28,6 +29,7 @@ const LoginPage = () => {
                             name="password"
                             placeholder={t('login.placeholder_password')}
                             className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            required
                         />
                     </div>
                     <button

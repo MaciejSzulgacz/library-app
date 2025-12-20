@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import api from '../api/axios';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
+import api from '../api/axios';
 
 const BookDetailsPage = () => {
     const { t } = useTranslation();
@@ -147,7 +147,7 @@ const BookDetailsPage = () => {
                             <dl className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
 
                                 <div>
-                                    <dt className="text-sm font-medium text-gray-500">{t('details.page_count')}</dt>
+                                    <dt className="text-sm font-medium text-gray-500">{t('details.published_date')}</dt>
                                     <dd className="mt-1 text-sm text-gray-900">{book.published_date || t('details.no_data')}</dd>
                                 </div>
 
