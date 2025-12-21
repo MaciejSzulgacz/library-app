@@ -44,10 +44,10 @@ A full-stack web application for managing a personal book collection. Users can 
 ### 1. Backend Setup
 
 ```bash
-cd backend
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 
+cd backend
 pip install -r requirements.txt
 
 # Migrations

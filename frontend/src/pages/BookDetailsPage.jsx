@@ -11,7 +11,6 @@ const BookDetailsPage = () => {
 
     const [userBook, setUserBook] = useState(null);
     const [loading, setLoading] = useState(true);
-
     const [commentText, setCommentText] = useState('');
     const [savingComment, setSavingComment] = useState(false);
 

@@ -22,7 +22,7 @@
       "search_placeholder": "Wpisz nazwisko autora (np. Stanisław Lem)...",
       "import_button": "Importuj",
       "importing_button": "Pobieranie...",
-      "import_helper": "Aplikacja pobierze do 10 najpopularniejszych książek danego autora z Google Books API.",
+      "import_helper": "Aplikacja pobierze najpopularniejsze książki danego autora z Google Books API.",
       "loading": "Ładowanie Twojej kolekcji...",
       "empty_title": "Twoja biblioteka jest pusta",
       "empty_text": "Skorzystaj z wyszukiwarki powyżej, aby zaimportować książki swoich ulubionych autorów."

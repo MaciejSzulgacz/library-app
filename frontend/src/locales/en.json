@@ -22,7 +22,7 @@
       "search_placeholder": "Enter author name (e.g. J.K. Rowling)...",
       "import_button": "Import",
       "importing_button": "Downloading...",
-      "import_helper": "The app will download up to 10 most popular books by this author from Google Books API.",
+      "import_helper": "The app will download the most popular books by this author from Google Books API.",
       "loading": "Loading your collection...",
       "empty_title": "Your library is empty",
       "empty_text": "Use the search bar above to import books by your favorite authors."
